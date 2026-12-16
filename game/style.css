@@ -1,0 +1,221 @@
+/* Twin Postcards — warm paper-and-ink desk theme */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1100px 520px at 18% -8%, #ffe9c4 0%, transparent 60%),
+    radial-gradient(900px 600px at 88% 110%, #ffd9d2 0%, transparent 55%),
+    linear-gradient(160deg, #fdf6e9 0%, #f7ead2 55%, #f3dfc2 100%);
+  color: #43302a;
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 18px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- header ---------- */
+#topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#brand { display: flex; align-items: center; gap: 12px; }
+#stamp {
+  font-size: 30px;
+  line-height: 1;
+  background: #fffdf7;
+  border: 2px dashed #c96f4a;
+  border-radius: 8px;
+  padding: 7px 9px;
+  transform: rotate(-5deg);
+  box-shadow: 0 3px 8px rgba(120, 72, 40, 0.18);
+}
+#brand h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  letter-spacing: 0.4px;
+  color: #5b3427;
+}
+#brand p { font-size: 13px; color: #8a6a58; margin-top: 1px; }
+
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid #d8bfa5;
+  background: rgba(255, 253, 247, 0.75);
+  color: #6d4a38;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+nav button:hover { border-color: #c96f4a; color: #a44f2c; }
+nav button.active {
+  background: #c96f4a;
+  border-color: #c96f4a;
+  color: #fff7ec;
+  box-shadow: 0 3px 9px rgba(201, 111, 74, 0.35);
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: rgba(255, 253, 247, 0.82);
+  border: 1.5px solid #e4cdb2;
+  border-radius: 14px;
+  padding: 9px 16px;
+  box-shadow: 0 4px 14px rgba(120, 72, 40, 0.10);
+}
+#score-box, #timer-box { display: flex; align-items: baseline; gap: 8px; }
+#found-label, #timer-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #a44f2c;
+}
+#found-count, #timer { font-size: 24px; font-variant-numeric: tabular-nums; color: #43302a; }
+#timer.over-par { color: #c23b2e; }
+#par { font-size: 12px; color: #9a7a64; }
+#remaining-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #f6e3c8;
+  color: #8a5326;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+#remaining-pill.done { background: #cdeac0; color: #33691e; }
+#pips { display: flex; gap: 5px; }
+.pip {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid #d8bfa5;
+  background: #fffdf7;
+  transition: all 0.25s ease;
+}
+.pip.on { background: #58a05c; border-color: #58a05c; transform: scale(1.15); }
+#hearts { font-size: 18px; letter-spacing: 3px; color: #d84a3a; }
+#hearts .lost { color: #e2cfba; }
+#controls { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+#controls button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid #d8bfa5;
+  background: #fffdf7;
+  color: #6d4a38;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+#controls button:hover:not(:disabled) { border-color: #c96f4a; color: #a44f2c; }
+#controls button:disabled { opacity: 0.45; cursor: default; }
+#controls button[aria-pressed="true"] { background: #f6e3c8; border-color: #c96f4a; color: #a44f2c; }
+
+/* ---------- panels ---------- */
+#panels {
+  position: relative;
+  display: flex;
+  gap: 16px;
+}
+.card {
+  flex: 1 1 0;
+  background: #fffdf7;
+  border: 1.5px solid #e4cdb2;
+  border-radius: 14px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 6px 18px rgba(120, 72, 40, 0.13);
+}
+.card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px 8px;
+}
+.tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: #fff7ec;
+  background: #7a9e7e;
+  border-radius: 5px;
+  padding: 3px 8px;
+}
+.tag.twin { background: #c96f4a; }
+.scene-name { font-family: Georgia, serif; font-style: italic; font-size: 15px; color: #6d4a38; }
+.canvas-wrap { position: relative; border-radius: 8px; overflow: hidden; }
+canvas { display: block; width: 100%; height: auto; cursor: crosshair; }
+.card.shake { animation: shake 0.4s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(5px); }
+  70% { transform: translateX(-3px); }
+}
+
+/* ---------- overlay ---------- */
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(67, 48, 42, 0.28);
+  border-radius: 14px;
+  z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: #fffdf7;
+  border: 2px dashed #c96f4a;
+  border-radius: 16px;
+  padding: 26px 40px 22px;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(67, 48, 42, 0.35);
+  transform: rotate(-1deg);
+}
+#overlay-stars { font-size: 42px; letter-spacing: 8px; color: #e8a33d; min-height: 50px; }
+#overlay-stars .dim { color: #e2cfba; }
+#overlay-title { font-family: Georgia, serif; font-size: 27px; color: #5b3427; margin: 2px 0 6px; }
+#overlay-stats { font-size: 14px; color: #8a6a58; margin-bottom: 16px; }
+#overlay-buttons { display: flex; gap: 10px; justify-content: center; }
+#overlay-buttons button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #c96f4a;
+  background: #c96f4a;
+  color: #fff7ec;
+  cursor: pointer;
+}
+#overlay-buttons button#btn-again { background: #fffdf7; color: #a44f2c; }
+#overlay-buttons button:hover { filter: brightness(1.07); }
+
+/* ---------- footer ---------- */
+#message-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+#message { font-size: 15px; font-weight: 600; color: #5b463a; }
+#keys { font-size: 12px; color: #a98a72; }

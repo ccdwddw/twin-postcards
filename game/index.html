@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="stamp" aria-hidden="true">✉</span>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p>Two prints of the same postcard — one of them is lying.</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Scene"></nav>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div id="score-box">
+      <span id="found-label">FOUND</span>
+      <strong id="found-count">0 / 7</strong>
+      <span id="remaining-pill">7 remaining</span>
+    </div>
+    <div id="pips" aria-hidden="true"></div>
+    <div id="timer-box">
+      <span id="timer-label">TIME</span>
+      <strong id="timer">0:00</strong>
+      <span id="par"></span>
+    </div>
+    <div id="hearts" aria-label="Mistakes left"></div>
+    <div id="controls">
+      <button id="btn-hint" type="button">Hint (3)</button>
+      <button id="btn-lens" type="button" aria-pressed="false">Magnifier</button>
+      <button id="btn-sound" type="button" aria-pressed="true">Sound on</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-new" type="button">New game</button>
+    </div>
+    <nav id="difficulty-tabs" aria-label="Difficulty"></nav>
+  </section>
+
+  <section id="panels">
+    <figure class="card" id="card-left">
+      <figcaption><span class="tag">POSTCARD</span><span class="scene-name"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-left" width="1120" height="840"></canvas>
+      </div>
+    </figure>
+    <figure class="card" id="card-right">
+      <figcaption><span class="tag twin">ITS TWIN</span><span class="scene-name"></span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-right" width="1120" height="840"></canvas>
+      </div>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-stats"></p>
+        <div id="overlay-buttons">
+          <button id="btn-next" type="button">Next postcard</button>
+          <button id="btn-again" type="button">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="message-bar">
+    <p id="message">Find the differences between the twin postcards. Click either picture where they disagree.</p>
+    <p id="keys">Keys: H hint · M magnifier · R restart · N new game · 1/2/3 difficulty</p>
+  </footer>
+</main>
+<script type="module" src="src/boot.js"></script>
+</body>
+</html>
